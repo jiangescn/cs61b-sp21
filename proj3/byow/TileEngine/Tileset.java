@@ -3,17 +3,16 @@ package byow.TileEngine;
 import java.awt.Color;
 
 /**
- * Contains constant tile objects, to avoid having to remake the same tiles in different parts of
- * the code.
+ * 包含常量方块对象，以免在代码的不同部分重复创建相同的方块。
  *
- * You are free to (and encouraged to) create and add your own tiles to this file. This file will
- * be turned in with the rest of your code.
+ * 你可以（也鼓励你）创建自己的方块并将其添加到此文件。此文件会与
+ * 其余代码一同提交。
  *
- * Ex:
+ * 示例：
  *      world[x][y] = Tileset.FLOOR;
  *
- * The style checker may crash when you try to style check this file due to use of unicode
- * characters. This is OK.
+ * 由于使用了 Unicode 字符，尝试对此文件进行样式检查时，样式检查器可能崩溃。
+ * 这是正常的。
  */
 
 public class Tileset {

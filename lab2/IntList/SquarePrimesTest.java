@@ -6,9 +6,9 @@ import org.junit.Test;
 public class SquarePrimesTest {
 
     /**
-     * Here is a test for isPrime method. Try running it.
-     * It passes, but the starter code implementation of isPrime
-     * is broken. Write your own JUnit Test to try to uncover the bug!
+     * 这里有一个针对 isPrime 方法的测试。试着运行它。
+     * 它能够通过，但 isPrime 的初始代码实现
+     * 是有缺陷的。编写你自己的 JUnit 测试，尝试找出这个错误！
      */
     @Test
     public void testSquarePrimesSimple1() {

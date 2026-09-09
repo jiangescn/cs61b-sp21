@@ -3,34 +3,34 @@ package IntList;
 public class Primes {
 
     /**
-     * This (complicated) algorithm returns True if its argument is prime,
-     * otherwise False. When you're debugging, stepping into this function may
-     * not be the best idea! Consider instead stepping *over* this function,
-     * and ensuring that its return value makes sense.
+     * 如果参数是质数，这个（复杂的）算法返回 true，
+     * 否则返回 false。调试时，单步进入此函数可能
+     * 不是最好的主意！可以考虑改为单步跳过此函数，
+     * 并确认它的返回值合理。
      *
-     * If you're curious, this algorithm uses Fermat's Little Theorem as a
-     * primality test, and returns the correct answer w.h.p. (due to the presence)
-     * of Carmichael numbers. If this makes no sense to you, good! It shouldn't.
-     * The goal of this function is to make sure you learn to abstract away the inner
-     * workings of a function and debug it as a black-box with the "Step Over" feature.
+     * 如果你好奇，这个算法使用费马小定理进行
+     * 素性测试，并以高概率返回正确答案（因为存在
+     * 卡迈克尔数）。如果你看不懂这段话，很好！你本来就不该懂。
+     * 此函数的目的是确保你学会抽象掉函数的内部
+     * 工作原理，并使用“单步跳过”功能将它作为黑盒进行调试。
      *
      * @source: https://www.geeksforgeeks.org/primality-test-set-2-fermet-method/
-     * @param n an arbitary integrer
-     * @return True iff. the integer is prime
+     * @param n 一个任意整数
+     * @return 当且仅当该整数是质数时为 true
      */
     public static boolean isPrime(int n) {
-        // Corner cases
+        // 边界情况
         if (n <= 1 || n == 4) return false;
         if (n <= 3) return true;
 
-        int k = 3; // Try k = 3 times
+        int k = 3; // 尝试 k = 3 次
         while (k > 0)
         {
-            // Pick a random number in [2..n-2]
-            // Above corner cases make sure that n > 4
+            // 在 [2..n-2] 中选取一个随机数
+            // 上述边界情况确保 n > 4
             int a = 2 + (int)(Math.random() % (n - 4));
 
-            // Fermat's little theorem
+            // 费马小定理
             if (power(a, n - 1, n) != 1)
                 return false;
 
@@ -41,35 +41,35 @@ public class Primes {
     }
 
     /**
-     * This is a helper method to isPrime. You can ignore this method.
-     * It is an iterative Function to calculate a^n mod p in log time
+     * 这是 isPrime 的辅助方法。你可以忽略此方法。
+     * 它是一个迭代函数，用于在对数时间内计算 a^n mod p
      *
      * @source: https://www.geeksforgeeks.org/primality-test-set-2-fermet-method/
      */
     static int power(int a, int n, int p)
     {
-        // Initialize result
+        // 初始化结果
         int res = 1;
 
-        // Update 'a' if 'a' >= p
+        // 如果 'a' >= p，则更新 'a'
         a = a % p;
 
         while (n > 0)
         {
-            // If n is odd, multiply 'a' with result
+            // 如果 n 是奇数，则将结果乘以 'a'
             if ((n & 1) == 1)
                 res = (res * a) % p;
 
-            // n must be even now
+            // 此时 n 必须是偶数
             n = n >> 1; // n = n/2
             a = (a * a) % p;
         }
         return res;
     }
 
-    /** Driver Code */
+    /** 驱动代码 */
     public static void main(String[] args) {
-        /* Print the first 20 primes */
+        /* 打印前 20 个质数 */
         int primeCount = 0;
         int x = 2;
 

@@ -1,13 +1,13 @@
 package game2048;
 
-/** Represents the image of a numbered tile on a 2048 board.
+/** 表示 2048 棋盘上带数字方块的图像。
  *  @author P. N. Hilfinger.
  */
 public class Tile {
 
-    /** A new tile with VALUE as its value at (ROW, COL).  This
-     *  constructor is private, so all tiles are created by the
-     *  factory methods create, move, and merge. */
+    /** 位于 (ROW, COL)、数值为 VALUE 的新方块。此
+     *  构造函数是私有的，因此所有方块都由
+     *  工厂方法 create、move 和 merge 创建。 */
     private Tile(int value, int col, int row) {
         this.value = value;
         this.row = row;
@@ -15,49 +15,48 @@ public class Tile {
         this.next = null;
     }
 
-    /** Return my current row. */
+    /** 返回我当前所在的行。 */
     public int row() {
         return row;
     }
 
-    /** Return my current column. */
+    /** 返回我当前所在的列。 */
     public int col() {
         return col;
     }
 
-    /** Return the value supplied to my constructor. */
+    /** 返回提供给我的构造函数的值。 */
     public int value() {
         return value;
     }
 
-    /** Return my next state.  Before I am moved or merged, I am my
-     *  own successor. */
+    /** 返回我的下一个状态。在我被移动或合并之前，
+     *  我自己的后继就是我自己。 */
     public Tile next() {
         return next == null ? this : next;
     }
 
-    /** Return a new tile at (ROW, COL) with value VALUE. */
+    /** 返回位于 (ROW, COL)、数值为 VALUE 的新方块。 */
     public static Tile create(int value, int col, int row) {
         return new Tile(value, col, row);
     }
 
-    /** Return the result of moving me to (COL, ROW). */
+    /** 返回将我移动到 (COL, ROW) 的结果。 */
     public Tile move(int col, int row) {
         Tile result = new Tile(value, col, row);
         next = result;
         return result;
     }
 
-    /** Return the result of merging OTHERTILE with me after moving to
-     *  (COL, ROW). */
+    /** 返回移动到 (COL, ROW) 后将 OTHERTILE 与我合并的结果。 */
     public Tile merge(int col, int row, Tile otherTile) {
         assert value == otherTile.value();
         next = otherTile.next = new Tile(2 * value, col, row);
         return next;
     }
 
-    /** Return the distance in rows or columns between me and my successor
-     *  tile (0 if I have no successor). */
+    /** 返回我与后继方块之间相隔的行数或列数
+     *  （如果我没有后继，则为 0）。 */
     public int distToNext() {
         if (next == null) {
             return 0;
@@ -72,12 +71,12 @@ public class Tile {
         return String.format("%d@(%d, %d)", value(), col(), row());
     }
 
-    /** My value. */
+    /** 我的数值。 */
     private final int value;
 
-    /** My last position on the board. */
+    /** 我上一次在棋盘上的位置。 */
     private final int row, col;
 
-    /** Successor tile: one I am moved to or merged with. */
+    /** 后继方块：我移动到或合并到的方块。 */
     private Tile next;
 }

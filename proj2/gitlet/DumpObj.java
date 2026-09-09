@@ -2,13 +2,13 @@ package gitlet;
 
 import java.io.File;
 
-/** A debugging class whose main program may be invoked as follows:
+/** 一个调试类，其主程序可按如下方式调用：
  *      java gitlet.DumpObj FILE...
- *  where each FILE is a file produced by Utils.writeObject (or any file
- *  containing a serialized object).  This will simply read FILE,
- *  deserialize it, and call the dump method on the resulting Object.
- *  The object must implement the gitlet.Dumpable interface for this
- *  to work.  For example, you might define your class like this:
+ *  其中每个 FILE 都是由 Utils.writeObject 生成的文件（或任何
+ *  包含序列化对象的文件）。这会直接读取 FILE，
+ *  将其反序列化，并对所得 Object 调用 dump 方法。
+ *  该对象必须实现 gitlet.Dumpable 接口，
+ *  此操作才能生效。例如，你可以这样定义自己的类：
  *
  *        import java.io.Serializable;
  *        import java.util.TreeMap;
@@ -23,14 +23,14 @@ import java.io.File;
  *            TreeMap<String, String> _mapping = new TreeMap<>();
  *        }
  *
- *  As illustrated, your dump method should print useful information from
- *  objects of your class.
+ *  如示例所示，你的 dump 方法应打印类对象中的
+ *  有用信息。
  *  @author P. N. Hilfinger
  */
 public class DumpObj {
 
-    /** Deserialize and apply dump to the contents of each of the files
-     *  in FILES. */
+    /** 对 FILES 中每个文件的内容进行反序列化，
+     *  并应用 dump。 */
     public static void main(String... files) {
         for (String fileName : files) {
             Dumpable obj = Utils.readObject(new File(fileName),

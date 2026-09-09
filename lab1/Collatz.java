@@ -1,9 +1,9 @@
-/** Class that prints the Collatz sequence starting from a given number.
- *  @author YOUR NAME HERE
+/** 打印从给定数字开始的考拉兹序列的类。
+ *  @author 在此处填写你的姓名
  */
 public class Collatz {
 
-    /** Buggy implementation of nextNumber! */
+    /** nextNumber 的有缺陷实现！ */
     public static int nextNumber(int n) {
         if(n == 1) return 1;
         if(n % 2 == 0)

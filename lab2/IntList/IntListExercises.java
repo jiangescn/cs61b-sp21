@@ -3,10 +3,10 @@ package IntList;
 public class IntListExercises {
 
     /**
-     * Part A: (Buggy) mutative method that adds a constant C to each
-     * element of an IntList
+     * A 部分：（有缺陷的）修改型方法，将常量 C 加到 IntList 的每个
+     * 元素上
      *
-     * @param lst IntList from Lecture
+     * @param lst 课堂中介绍的 IntList
      */
     public static void addConstant(IntList lst, int c) {
         IntList head = lst;
@@ -18,11 +18,11 @@ public class IntListExercises {
     }
 
     /**
-     * Part B: Buggy method that sets node.first to zero if
-     * the max value in the list starting at node has the same
-     * first and last digit, for every node in L
+     * B 部分：有缺陷的方法。对于 L 中的每个节点，如果从 node 开始的列表中的
+     * 最大值首位数字与末位数字相同，
+     * 就将 node.first 设为零
      *
-     * @param L IntList from Lecture
+     * @param L 课堂中介绍的 IntList
      */
     public static void setToZeroIfMaxFEL(IntList L) {
         IntList p = L;
@@ -35,7 +35,7 @@ public class IntListExercises {
         }
     }
 
-    /** Returns the max value in the IntList starting at L. */
+    /** 返回从 L 开始的 IntList 中的最大值。 */
     public static int max(IntList L) {
         int max = L.first;
         IntList p = L.rest;
@@ -48,8 +48,8 @@ public class IntListExercises {
         return max;
     }
 
-    /** Returns true if the last digit of x is equal to
-     *  the first digit of x.
+    /** 如果 x 的末位数字等于
+     *  x 的首位数字，则返回 true。
      */
     public static boolean firstDigitEqualsLastDigit(int x) {
         int lastDigit = x % 10;
@@ -61,14 +61,14 @@ public class IntListExercises {
     }
 
     /**
-     * Part C: (Buggy) mutative method that squares each prime
-     * element of the IntList.
+     * C 部分：（有缺陷的）修改型方法，将 IntList 中的每个质数
+     * 元素平方。
      *
-     * @param lst IntList from Lecture
-     * @return True if there was an update to the list
+     * @param lst 课堂中介绍的 IntList
+     * @return 如果列表发生了更新，则为 true
      */
     public static boolean squarePrimes(IntList lst) {
-        // Base Case: we have reached the end of the list
+        // 基本情况：我们已经到达列表末尾
         if (lst == null) {
             return false;
         }

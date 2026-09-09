@@ -7,7 +7,7 @@ import byow.TileEngine.Tileset;
 import java.util.Random;
 
 /**
- * Draws a world that contains RANDOM tiles.
+ * 绘制一个包含随机方块的世界。
  */
 public class RandomWorldDemo {
     private static final int WIDTH = 50;
@@ -17,7 +17,7 @@ public class RandomWorldDemo {
     private static final Random RANDOM = new Random(SEED);
 
     /**
-     * Fills the given 2D array of tiles with RANDOM tiles.
+     * 使用随机方块填充给定的二维方块数组。
      * @param tiles
      */
     public static void fillWithRandomTiles(TETile[][] tiles) {
@@ -30,9 +30,9 @@ public class RandomWorldDemo {
         }
     }
 
-    /** Picks a RANDOM tile with a 33% change of being
-     *  a wall, 33% chance of being a flower, and 33%
-     *  chance of being empty space.
+    /** 随机选择一个方块，该方块有 33% 的概率是墙，
+     *  33% 的概率是花，另有 33%
+     *  的概率是空地。
      */
     private static TETile randomTile() {
         int tileNum = RANDOM.nextInt(3);

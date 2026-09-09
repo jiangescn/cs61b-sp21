@@ -1,8 +1,8 @@
 package DebugExercise;
 
 /**
- * Exercise for learning how the debug, breakpoint, and step-into
- * feature work.
+ * 用于学习调试、断点和单步进入
+ * 功能如何工作的练习。
  */
 public class DebugExercise1 {
     public static int divideThenRound(int top, int bottom) {

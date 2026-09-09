@@ -89,8 +89,8 @@ public class CheckLabConfig {
 			} else {
 				checkConfig(false);
 			}
-		} // for future reference in case we need to test configurations separately
-		     for Mac OS, Catalina, Linux, etc*/
+		} // 留作将来参考，以防我们需要分别测试 Mac OS、Catalina、Linux 等系统的配置
+		     */
 
 		System.out.println("Your system appears to be configured correctly. You've completed lab 1 setup.");
 	}

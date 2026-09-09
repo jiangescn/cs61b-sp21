@@ -3,9 +3,9 @@ package tester;
 import student.StudentArrayDeque;
 import edu.princeton.cs.introcs.StdRandom;
 
-/** If you project is set up properly, this file should execute. 
-* One thing you might consider is to try printing out the sequence of
-* operations */
+/** 如果你的项目设置正确，此文件应能执行。
+* 你可以考虑尝试打印出
+* 操作序列。 */
 public class StudentArrayDequeLauncher {
     public static void main(String[] args) {
         StudentArrayDeque<Integer> sad1 = new StudentArrayDeque<>();

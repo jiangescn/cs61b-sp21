@@ -19,16 +19,16 @@ import java.util.Formatter;
 import java.util.List;
 
 
-/** Assorted utilities.
+/** 各类实用工具。
  *  @author P. N. Hilfinger
  */
 class Utils {
 
-    /* READING AND WRITING FILE CONTENTS */
+    /* 读取和写入文件内容 */
 
-    /** Return the entire contents of FILE as a byte array.  FILE must
-     *  be a normal file.  Throws IllegalArgumentException
-     *  in case of problems. */
+    /** 以字节数组形式返回 FILE 的全部内容。FILE 必须
+     *  是普通文件。出现问题时抛出
+     *  IllegalArgumentException。 */
     static byte[] readContents(File file) {
         if (!file.isFile()) {
             throw new IllegalArgumentException("must be a normal file");
@@ -40,17 +40,17 @@ class Utils {
         }
     }
 
-    /** Return the entire contents of FILE as a String.  FILE must
-     *  be a normal file.  Throws IllegalArgumentException
-     *  in case of problems. */
+    /** 以 String 形式返回 FILE 的全部内容。FILE 必须
+     *  是普通文件。出现问题时抛出
+     *  IllegalArgumentException。 */
     static String readContentsAsString(File file) {
         return new String(readContents(file), StandardCharsets.UTF_8);
     }
 
-    /** Write the result of concatenating the bytes in CONTENTS to FILE,
-     *  creating or overwriting it as needed.  Each object in CONTENTS may be
-     *  either a String or a byte array.  Throws IllegalArgumentException
-     *  in case of problems. */
+    /** 将 CONTENTS 中各项的字节拼接结果写入 FILE，
+     *  根据需要创建或覆盖该文件。CONTENTS 中的每个对象可以是
+     *  String 或字节数组。出现问题时抛出
+     *  IllegalArgumentException。 */
     static void writeContents(File file, Object... contents) {
         try {
             if (file.isDirectory()) {
@@ -72,8 +72,8 @@ class Utils {
         }
     }
 
-    /** Return an object of type T read from FILE, casting it to EXPECTEDCLASS.
-     *  Throws IllegalArgumentException in case of problems. */
+    /** 返回从 FILE 中读取的 T 类型对象，并将其转换为 EXPECTEDCLASS。
+     *  出现问题时抛出 IllegalArgumentException。 */
     static <T extends Serializable> T readObject(File file,
                                                  Class<T> expectedClass) {
         try {
@@ -88,32 +88,32 @@ class Utils {
         }
     }
 
-    /** Write OBJ to FILE. */
+    /** 将 OBJ 写入 FILE。 */
     static void writeObject(File file, Serializable obj) {
         writeContents(file, serialize(obj));
     }
 
 
-    /* OTHER FILE UTILITIES */
+    /* 其他文件实用工具 */
 
-    /** Return the concatentation of FIRST and OTHERS into a File designator,
-     *  analogous to the {@link java.nio.file.Paths.#get(String, String[])}
-     *  method. */
+    /** 返回将 FIRST 与 OTHERS 拼接而成的 File 路径表示，
+     *  类似于 {@link java.nio.file.Paths.#get(String, String[])}
+     *  方法。 */
     static File join(String first, String... others) {
         return Paths.get(first, others).toFile();
     }
 
-    /** Return the concatentation of FIRST and OTHERS into a File designator,
-     *  analogous to the {@link java.nio.file.Paths.#get(String, String[])}
-     *  method. */
+    /** 返回将 FIRST 与 OTHERS 拼接而成的 File 路径表示，
+     *  类似于 {@link java.nio.file.Paths.#get(String, String[])}
+     *  方法。 */
     static File join(File first, String... others) {
         return Paths.get(first.getPath(), others).toFile();
     }
 
 
-    /* SERIALIZATION UTILITIES */
+    /* 序列化实用工具 */
 
-    /** Returns a byte array containing the serialized contents of OBJ. */
+    /** 返回包含 OBJ 序列化内容的字节数组。 */
     static byte[] serialize(Serializable obj) {
         try {
             ByteArrayOutputStream stream = new ByteArrayOutputStream();
@@ -128,15 +128,15 @@ class Utils {
 
 
 
-    /* MESSAGES AND ERROR REPORTING */
+    /* 消息和错误报告 */
 
     /**
-     * Prints out MESSAGE and exits with error code -1.
-     * Note:
-     *     The functionality for erroring/exit codes is different within Gitlet
-     *     so DO NOT use this as a reference.
-     *     Refer to the spec for more information.
-     * @param message message to print
+     * 打印 MESSAGE，并以错误代码 -1 退出。
+     * 注意：
+     *     Gitlet 中的报错/退出代码功能有所不同，
+     *     因此请勿以此作为参考。
+     *     更多信息请参阅规范。
+     * @param message 要打印的消息
      */
     public static void exitWithError(String message) {
         if (message != null && !message.equals("")) {
@@ -145,8 +145,8 @@ class Utils {
         System.exit(-1);
     }
 
-    /** Return a RuntimeException whose message is composed from MSG and ARGS as
-     *  for the String.format method. */
+    /** 返回一个 RuntimeException，其消息按照 String.format 方法的方式
+     *  由 MSG 和 ARGS 组成。 */
     static RuntimeException error(String msg, Object... args) {
         return new RuntimeException(String.format(msg, args));
     }

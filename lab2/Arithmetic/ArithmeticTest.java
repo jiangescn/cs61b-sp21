@@ -5,14 +5,14 @@ import org.junit.Test;
 
 public class ArithmeticTest {
 
-    /** Performs a few arbitrary tests to see if the product method is
-     * correct */
+    /** 执行几个任意测试，以检查 product 方法是否
+     * 正确。 */
     @Test
     public void testProduct() {
-        /* assertEquals for comparison of ints takes two arguments:
+        /* 用于比较 int 的 assertEquals 接受两个参数：
         assertEquals(expected, actual).
-        if it is false, then the assertion will be false,
-        and this test will fail.
+        如果比较结果为 false，则断言为 false，
+        此测试将失败。
         */
 
         assertEquals(30, Arithmetic.product(5, 6));
@@ -20,7 +20,7 @@ public class ArithmeticTest {
         assertEquals(0, Arithmetic.product(0, -6));
     }
 
-    /** Performs a few arbitrary tests to see if the sum method is correct */
+    /** 执行几个任意测试，以检查 sum 方法是否正确。 */
     @Test
     public void testSum() {
 

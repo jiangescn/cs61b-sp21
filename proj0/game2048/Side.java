@@ -1,36 +1,33 @@
 package game2048;
 
-/** Symbolic names for the four sides of a board.
+/** 棋盘四个方向的符号名称。
  *  @author P. N. Hilfinger */
 public enum Side {
-    /** The parameters (COL0, ROW0, DCOL, and DROW) for each of the
-     *  symbolic directions, D, below are to be interpreted as follows:
-     *     The board's standard orientation has the top of the board
-     *     as NORTH, and rows and columns (see Model) are numbered
-     *     from its lower-left corner. Consider the board oriented
-     *     so that side D of the board is farthest from you. Then
-     *        * (COL0*s, ROW0*s) are the standard coordinates of the
-     *          lower-left corner of the reoriented board (where s is the
-     *          board size), and
-     *        * If (c, r) are the standard coordinates of a certain
-     *          square on the reoriented board, then (c+DCOL, r+DROW)
-     *          are the standard coordinates of the squares immediately
-     *          above it on the reoriented board.
-     *  The idea behind going to this trouble is that by using the
-     *  col() and row() methods below to translate from reoriented to
-     *  standard coordinates, one can arrange to use exactly the same code
-     *  to compute the result of tilting the board in any particular
-     *  direction. */
+    /** 下面每个符号方向 D 的参数（COL0、ROW0、DCOL 和 DROW）
+     *  应按如下方式解释：
+     *     棋盘的标准方向以棋盘顶部为 NORTH，
+     *     行和列（见 Model）从左下角开始
+     *     编号。设想调整棋盘方向，使棋盘的 D 侧
+     *     离你最远。此时：
+     *        * (COL0*s, ROW0*s) 是调整方向后棋盘左下角的
+     *          标准坐标（其中 s 是
+     *          棋盘大小）；并且
+     *        * 如果 (c, r) 是调整方向后棋盘上某个格子的
+     *          标准坐标，那么 (c+DCOL, r+DROW)
+     *          就是调整方向后棋盘中紧邻其上方格子的
+     *          标准坐标。
+     *  这样大费周章的思路在于：通过使用下面的 col() 和 row()
+     *  方法把调整后的坐标转换为标准坐标，
+     *  就可以使用完全相同的代码来计算棋盘向任意特定方向
+     *  倾斜后的结果。 */
 
     NORTH(0, 0, 0, 1), EAST(0, 1, 1, 0), SOUTH(1, 1, 0, -1),
     WEST(1, 0, -1, 0);
 
-    /** The side that is in the direction (DCOL, DROW) from any square
-     *  of the board.  Here, "direction (DCOL, DROW) means that to
-     *  move one space in the direction of this Side increases the row
-     *  by DROW and the colunn by DCOL.  (COL0, ROW0) are the row and
-     *  column of the lower-left square when sitting at the board facing
-     *  towards this Side. */
+    /** 从棋盘任意格子沿 (DCOL, DROW) 方向所指的 Side。
+     *  这里，“方向 (DCOL, DROW)”表示沿此 Side 的方向移动一格，
+     *  会使行增加 DROW、列增加 DCOL。当面向此 Side 坐在棋盘前时，
+     *  (COL0, ROW0) 是左下角格子的列和行。 */
     Side(int col0, int row0, int dcol, int drow) {
         this.row0 = row0;
         this.col0 = col0;
@@ -38,7 +35,7 @@ public enum Side {
         this.dcol = dcol;
     }
 
-    /** Returns the side opposite of side S. */
+    /** 返回与 S 相反的方向。 */
     static Side opposite(Side s) {
         if (s == NORTH) {
             return SOUTH;
@@ -51,20 +48,19 @@ public enum Side {
         }
     }
 
-    /** Return the standard column number for square (C, R) on a board
-     *  of size SIZE oriented with this Side on top. */
+    /** 对大小为 SIZE、以此 Side 朝上的棋盘，
+     *  返回格子 (C, R) 的标准列号。 */
     public int col(int c, int r, int size) {
         return col0 * (size - 1) + c * drow + r * dcol;
     }
 
-    /** Return the standard row number for square (C, R) on a board
-     *  of size SIZE oriented with this Side on top. */
+    /** 对大小为 SIZE、以此 Side 朝上的棋盘，
+     *  返回格子 (C, R) 的标准行号。 */
     public int row(int c, int r, int size) {
         return row0 * (size - 1) - c * dcol + r * drow;
     }
 
-    /** Parameters describing this Side, as documented in the comment at the
-     *  start of this class. */
+    /** 描述此 Side 的参数，如此类开头的注释所述。 */
     private int row0, col0, drow, dcol;
 
 };

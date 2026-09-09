@@ -3,7 +3,7 @@ package hashmap;
 import static org.junit.Assert.*;
 import org.junit.Test;
 
-/** Tests of optional parts of lab 8. */
+/** Lab 8 可选部分的测试。 */
 public class TestMyHashMapExtra {
 
     @Test
@@ -23,8 +23,8 @@ public class TestMyHashMapExtra {
     }
 
     /** 
-     * Remove Test 2
-     * Test the 3 different cases of remove
+     * 删除测试 2
+     * 测试 remove 的 3 种不同情况
      */
     @Test
     public void testRemoveThreeCases() {
