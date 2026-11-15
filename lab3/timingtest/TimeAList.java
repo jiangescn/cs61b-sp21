@@ -1,4 +1,5 @@
 package timingtest;
+import com.sun.tools.corba.se.idl.InterfaceGen;
 import edu.princeton.cs.algs4.Stopwatch;
 
 /**
@@ -23,5 +24,26 @@ public class TimeAList {
 
     public static void timeAListConstruction() {
         // TODO：在此处编写你的代码
+        AList<Integer> Ns = new AList<>();
+        AList<Double> times = new AList<>();
+        AList<Integer> opCount = new AList<>();
+
+        for (int n = 1000; n <= 128000; n *= 2)
+        {
+            AList<Integer> list = new AList<>();
+
+            Stopwatch sw = new Stopwatch();
+
+            for (int i = 1; i <= n; i++)
+            {
+                list.addLast(i);
+            }
+            double timeInSeconds = sw.elapsedTime();
+
+            Ns.addLast(n);
+            times.addLast(timeInSeconds);
+            opCount.addLast(n);
+        }
+        printTimingTable(Ns, times, opCount);
     }
 }

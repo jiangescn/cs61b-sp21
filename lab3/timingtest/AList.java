@@ -34,7 +34,7 @@ public class AList<Item> {
     /** 将 X 插入列表末尾。 */
     public void addLast(Item x) {
         if (size == items.length) {
-            resize(size + 1);
+            resize((int)(size * 1.01));
         }
 
         items[size] = x;
