@@ -1,5 +1,4 @@
 package timingtest;
-import com.sun.tools.corba.se.idl.InterfaceGen;
 import edu.princeton.cs.algs4.Stopwatch;
 
 /**
