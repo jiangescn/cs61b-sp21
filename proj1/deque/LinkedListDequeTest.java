@@ -134,4 +134,26 @@ public class LinkedListDequeTest {
 
 
     }
+
+    @Test
+    public void getRecursiveTest()
+    {
+        LinkedListDeque<Integer> dq = new LinkedListDeque<>();
+
+        // 测试空队列
+        assertNull(dq.getRecursive(0));
+
+        dq.addLast(10);
+        dq.addLast(20);
+        dq.addLast(30);
+
+        // 测试正常索引
+        assertEquals(Integer.valueOf(10), dq.getRecursive(0));
+        assertEquals(Integer.valueOf(20), dq.getRecursive(1));
+        assertEquals(Integer.valueOf(30), dq.getRecursive(2));
+
+        // 测试非法索引
+        assertNull(dq.getRecursive(-1));
+        assertNull(dq.getRecursive(3));
+    }
 }

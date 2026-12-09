@@ -1,6 +1,6 @@
 package deque;
 
-public class ArrayDeque<T>
+public class ArrayDeque<T> implements Deque<T>
 {
     private T[] items;
     private int count;
@@ -33,6 +33,7 @@ public class ArrayDeque<T>
         return idx + 1;
     }
 
+    @Override
     public T get(int idx)
     {
         if (idx < 0 || idx >= count)
@@ -61,6 +62,7 @@ public class ArrayDeque<T>
         nextLast = start + count;
     }
 
+    @Override
     public void addFirst(T item)
     {
         if(count == items.length)
@@ -73,6 +75,7 @@ public class ArrayDeque<T>
     }
 
 
+    @Override
     public void addLast(T item)
     {
         if(count == items.length)
@@ -84,16 +87,13 @@ public class ArrayDeque<T>
         count++;
     }
 
-    public boolean isEmpty()
-    {
-        return count == 0;
-    }
-
+    @Override
     public int size()
     {
         return count;
     }
 
+    @Override
     public void printDeque()
     {
         int idx = plusOne(nextFirst);
@@ -105,6 +105,7 @@ public class ArrayDeque<T>
         System.out.println();
     }
 
+    @Override
     public T removeFirst()
     {
         if(isEmpty())
@@ -125,6 +126,7 @@ public class ArrayDeque<T>
         return rev;
     }
 
+    @Override
     public T removeLast()
     {
         if(isEmpty())

@@ -1,9 +1,6 @@
 package deque;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-
-public class LinkedListDeque<T>
+public class LinkedListDeque<T> implements Deque<T>
 {
     private class IntNode
     {
@@ -32,6 +29,7 @@ public class LinkedListDeque<T>
         count = 0;
     }
 
+    @Override
     public void addFirst(T item)
     {
         IntNode oldFirstNode = first_sentinel.next;
@@ -40,6 +38,7 @@ public class LinkedListDeque<T>
         count += 1;
     }
 
+    @Override
     public void addLast(T item)
     {
         IntNode oldLastNode = last_sentinel.pre;
@@ -48,16 +47,14 @@ public class LinkedListDeque<T>
         count += 1;
     }
 
-    public boolean isEmpty()
-    {
-        return count == 0;
-    }
 
+    @Override
     public int size()
     {
         return count;
     }
 
+    @Override
     public void printDeque()
     {
         IntNode curr = first_sentinel.next;
@@ -69,6 +66,7 @@ public class LinkedListDeque<T>
         System.out.println();
     }
 
+    @Override
     public T removeFirst()
     {
         if(count == 0)
@@ -84,6 +82,7 @@ public class LinkedListDeque<T>
         return rev;
     }
 
+    @Override
     public T removeLast()
     {
         if(count == 0)
@@ -99,6 +98,7 @@ public class LinkedListDeque<T>
         return rev;
     }
 
+    @Override
     public T get(int idx)
     {
         if (idx < 0 || idx >= count)
@@ -124,5 +124,23 @@ public class LinkedListDeque<T>
         dq.addFirst(3);
         dq.printDeque();
         dq.printDeque();
+    }
+
+    public T getRecursive(int index)
+    {
+        if(index < 0 || index >= count)
+        {
+            return null;
+        }
+        return getRecursiveHelper(first_sentinel.next, index);
+    }
+
+    private T getRecursiveHelper(IntNode curr, int index)
+    {
+        if(index == 0)
+        {
+            return curr.item;
+        }
+        return getRecursiveHelper(curr.next, index - 1);
     }
 }
